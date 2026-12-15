@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Field-Sense | Will Legg</title>
+    <meta name="description" content="Android controls and live data visualization for Field-Sense, a portable electrochemical water testing prototype developed for Fraunhofer USA Center Midwest.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&amp;display=swap">
+</head>
+<body class="project-detail">
+    <main>
+        <nav aria-label="Project navigation"><a href="../index.html#projects">← Back to projects</a></nav>
+        <header>
+            <p class="detail-course">ECE 480 · Senior Design · Michigan State University · Fall 2026</p>
+            <h1>Field-Sense</h1>
+            <p class="design-day"><strong>2nd place</strong> at <a href="https://capstone.cse.msu.edu/2026-08/design-day/">MSU Design Day</a></p>
+            <p>Our team built Field-Sense for Fraunhofer USA Center Midwest to explore whether a field technician could screen water for heavy metals at the sampling site. The prototype fits in a carrying case, runs on a solar-rechargeable battery and takes commands from an Android phone.</p>
+        </header>
+        <div class="project-gallery measurements">
+            <figure>
+                <a href="../Pics/field-sense-case.png"><img class="case-render" src="../Pics/field-sense-case.png" width="1254" height="1254" alt="Cutaway rendering of the open Field-Sense case showing the vials, tubing, battery and control electronics."></a>
+                <figcaption>Case rendering showing the two-layer, 3D-printed insert that holds the vials above the pumps and electronics.</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/field-sense-run.png"><img src="../Pics/field-sense-run.png" width="650" height="552" alt="Current versus applied potential with a distinct peak in the ferri/ferrocyanide test."></a>
+                <figcaption>The app recorded a peak of about 12 µA during this ferri/ferrocyanide test.</figcaption>
+            </figure>
+        </div>
+        <section>
+            <h2>How a test works</h2>
+            <p>Two pumps draw the water sample and a buffer solution from separate vials. The liquids mix in a chamber before reaching the sensing cell. During a stripping test, a Teensy 4.1 directs the potentiostat to hold the electrode at a negative voltage so metals can collect on its surface. As the voltage rises, the metals return to solution and produce peaks in the measured current.</p>
+        </section>
+        <section>
+            <h2>Controlling the instrument</h2>
+            <p>I extended Fraunhofer’s Android app in Basic4Android to guide users through setup, control the pumps over Bluetooth and plot current against voltage in real time. At the same speed, one pump delivered 15–43% less fluid than the other. I used separate speed tables so the operator could set a flow rate in mL/min and the app could adjust each pump independently.</p>
+        </section>
+        <div class="project-gallery instrument">
+            <figure>
+                <a href="../Pics/field-sense-controls.png"><img src="../Pics/field-sense-controls.png" width="1440" height="2896" alt="Instrument menu with controls for testing, cleaning, pumps and test history." loading="lazy"></a>
+                <figcaption>Instrument controls</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/field-sense-tubing.png"><img src="../Pics/field-sense-tubing.png" width="1440" height="2896" alt="Tubing diagram and checklist for the sample, buffer and waste lines." loading="lazy"></a>
+                <figcaption>Tubing check</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/field-sense-setup.png"><img src="../Pics/field-sense-setup.png" width="921" height="2048" alt="Review screen with test type, voltage range, hold times and pump settings." loading="lazy"></a>
+                <figcaption>Test settings</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/field-sense-results.png"><img src="../Pics/field-sense-results.png" width="1440" height="2896" alt="Demo graph with options to download the data as a CSV or the graph as a PNG." loading="lazy"></a>
+                <figcaption>Demo results</figcaption>
+            </figure>
+        </div>
+        <section class="field-results">
+            <h2>Test results and sensor calibration</h2>
+            <p>We completed three battery-powered tests from sample entry through CSV export. In two separate tests with a 5 mM ferricyanide solution, peak currents agreed within 6% and peak positions differed by 5 mV.</p>
+            <p>We added electrode profiles to the app so users could save calibration settings for each sensor and build calibration curves using known samples. A peak’s position can help identify a metal, and its height can help estimate concentration once the electrode is calibrated.</p>
+            <p>When we tested a mixture of cadmium, lead, copper and mercury, we couldn’t distinguish four separate peaks. Without distinct peaks, we couldn’t validate a calibration curve for each metal or report its concentration.</p>
+        </section>
+    </main>
+</body>
+</html>

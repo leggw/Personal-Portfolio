@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>UseIt | Will Legg</title>
+    <meta name="description" content="UseIt is an Android grocery tracker. I built a camera-based label scanner using Kotlin, CameraX and ML Kit and tested how the app saves and syncs groceries.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Domine:wght@400;700&amp;display=swap">
+</head>
+<body class="project-detail">
+    <main>
+        <nav aria-label="Project navigation"><a href="../index.html#projects">← Back to projects</a></nav>
+        <header>
+            <p class="detail-course">CSE 476 · Mobile App Development · Kotlin · Fall 2026</p>
+            <h1>UseIt</h1>
+            <p>What’s in the fridge, and what should I use first? Our team built UseIt, an Android app that tracks groceries across the fridge, freezer and pantry. The dashboard puts items closest to expiration first, even when the phone is offline.</p>
+        </header>
+        <div class="project-gallery screens">
+            <figure>
+                <a href="../Pics/useit-dashboard.png"><img src="../Pics/useit-dashboard.png" width="922" height="2048" alt="Dashboard showing granola expiring today and celery in three days."></a>
+                <figcaption>Use soon</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/useit-entry.png"><img src="../Pics/useit-entry.png" width="922" height="2048" alt="Add groceries form with an editable scanned date, item name, quantity and storage location."></a>
+                <figcaption>Grocery entry</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/useit-products.png"><img src="../Pics/useit-products.png" width="922" height="2048" alt="Inventory sorted by expiration date with filters for fridge, freezer and pantry."></a>
+                <figcaption>Inventory</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/useit-calendar.png"><img src="../Pics/useit-calendar.png" width="922" height="2048" alt="December calendar showing purchases and expiration dates for the selected day."></a>
+                <figcaption>Calendar</figcaption>
+            </figure>
+        </div>
+        <section>
+            <h2>Reading a food label</h2>
+            <p>I built a scanner with CameraX and ML Kit that reads printed text from a package. Since a label usually has more than just the product name, I filtered out duplicate lines and let the user pick a name, edit it or type one in manually.</p>
+        </section>
+        <div class="project-gallery scan-tests">
+            <figure>
+                <a href="../Pics/useit-scan.png"><img src="../Pics/useit-scan.png" width="800" height="1200" alt="Scanner offering MILK as a selectable item name." loading="lazy"></a>
+                <figcaption>The scanner picked up “MILK” on a printed label.</figcaption>
+            </figure>
+            <figure>
+                <a href="../Pics/useit-retry.jpg"><img src="../Pics/useit-retry.jpg" width="420" height="633" alt="Camera preview of handwritten text with a message suggesting better light or a clearer label." loading="lazy"></a>
+                <figcaption>When the handwritten label didn’t scan, I could try again or type the name.</figcaption>
+            </figure>
+        </div>
+        <section>
+            <h2>Sign-in and testing</h2>
+            <p>I built the sign-in screen and tested whether groceries stayed in sync after edits. I also added items by hand, forced the app to close and reopened it to verify that the entries were still there.</p>
+        </section>
+    </main>
+</body>
+</html>

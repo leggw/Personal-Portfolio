@@ -723,3 +723,82 @@ h1, h2, h3,
     font-size: 1.4rem;
     line-height: 1.55;
 }
+
+/* Senior design and mobile development projects */
+.project-tile .useit-banner {
+    object-fit: contain;
+    background-color: #c4e8e1;
+}
+
+.design-day {
+    display: block;
+    color: var(--highlight);
+}
+
+.project-tile:hover .design-day {
+    color: inherit;
+}
+
+.project-detail .design-day {
+    margin-bottom: 1.2rem;
+}
+
+.design-day a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+    align-items: start;
+}
+
+.project-gallery a {
+    display: block;
+}
+
+.project-gallery a:focus-visible {
+    outline: 3px solid var(--highlight);
+    outline-offset: 3px;
+}
+
+.project-gallery img {
+    height: auto;
+}
+
+/* Match the exported graph’s proportions without cropping the case. */
+.project-gallery .case-render {
+    aspect-ratio: 650 / 552;
+    object-fit: contain;
+    background-color: #00696e;
+    padding: 1rem;
+}
+
+.project-detail .field-results p + p {
+    margin-top: 1em;
+}
+
+.project-gallery.screens img {
+    border-radius: 10% / 4.5%;
+}
+
+.project-gallery.scan-tests {
+    max-width: 68rem;
+    margin-inline: auto;
+}
+
+@media (min-width: 700px) {
+    .project-gallery.instrument,
+    .project-gallery.screens {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 699px) {
+    .project-gallery.measurements {
+        grid-template-columns: 1fr;
+    }
+}
